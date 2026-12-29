@@ -312,6 +312,10 @@ timestamp on their tab (Movie House) or have only a label such as
 `Tue 03 Nov` (Reel). Showtime tags are icon names, `a1-event-*` icon
 classes and group headings; `Performance::VARIANTS` maps the shared ones.
 
+## Versioning
+
+This gem follows [Semantic Versioning](https://semver.org). Only the latest release gets fixes, including security fixes.
+
 ## Contributing
 
 1. [Fork it](https://github.com/andycroll/cinebase/fork)

@@ -2,6 +2,10 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.10.2] - 2026-12-29
+### Added
+- Ruby 4.1 in the CI test matrix. No code changes.
+
 ## [5.10.1] - 2026-11-03
 ### Fixed
 - A1Web and Boxoffice chains name festivals with `Performance.festival_names`, as they set the festival themselves.

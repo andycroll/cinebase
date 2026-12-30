@@ -2,6 +2,10 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+### Fixed
+- `TitleSanitizer.film_year` reads the year before an add-on, such as `Film (1996) + director Q&A`, and `COMMON_REMOVE` strips it.
+
 ## [5.10.2] - 2026-12-29
 ### Added
 - Ruby 4.1 in the CI test matrix. No code changes.

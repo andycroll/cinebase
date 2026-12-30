@@ -38,8 +38,9 @@ module Cinebase
                    Kannada Korean Lithuanian Malayalam Mandarin Marathi Polish
                    Punjabi Romanian Tamil Telugu Turkish Vietnamese).freeze
 
-    # A trailing "(1996)", allowing other bracketed markers after it
-    FILM_YEAR = /\s*\((1[89]\d{2}|20\d{2})\)(?=(?:\s*\([^)]*\))*\s*\z)/
+    # A trailing "(1996)", allowing other bracketed markers and an add-on,
+    # such as "+ Discussion", after it
+    FILM_YEAR = /\s*\((1[89]\d{2}|20\d{2})\)(?=(?:\s*\([^)]*\))*(?:\s*\+[^()]*)?\s*\z)/
 
     COMMON_REMOVE = [
       /(?<=\))\.\z/,                                     # full stop after a marker

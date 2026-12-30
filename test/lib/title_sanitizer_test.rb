@@ -260,6 +260,12 @@ class TitleSanitizerTest < Minitest::Test
     assert_common_sanitized('Kung Fu Soccer', 'Kung Fu Soccer (2026) (Dubbed)')
   end
 
+  def test_common_rules_remove_film_year_before_add_on
+    assert_common_sanitized('Film', 'Film (1996) + director Q&A')
+    assert_common_sanitized('Film', 'Film (1996) + Discussion')
+    assert_common_sanitized('Film', 'Film (1996) (Subbed) + Intro')
+  end
+
   def test_common_rules_remove_re_release
     assert_common_sanitized('Zindagi Na Milegi Dobara', 'Zindagi Na Milegi Dobara (Re-release) (Hindi)')
   end
@@ -279,6 +285,12 @@ class TitleSanitizerTest < Minitest::Test
 
   def test_film_year_before_other_markers
     assert_equal(2026, Cinebase::TitleSanitizer.film_year('Kung Fu Soccer (2026) (Dubbed)'))
+  end
+
+  def test_film_year_before_add_on
+    assert_equal(1996, Cinebase::TitleSanitizer.film_year('Film (1996) + director Q&A'))
+    assert_equal(1996, Cinebase::TitleSanitizer.film_year('Film (1996) + Discussion'))
+    assert_equal(1996, Cinebase::TitleSanitizer.film_year('Film (1996) (Subbed) + Intro'))
   end
 
   def test_film_year_without_trailing_year
